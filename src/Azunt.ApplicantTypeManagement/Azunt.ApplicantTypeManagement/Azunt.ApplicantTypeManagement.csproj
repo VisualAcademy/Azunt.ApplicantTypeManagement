@@ -1,18 +1,18 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net8.0</TargetFramework>
+        <TargetFrameworks>net8.0;net10.0;net11.0</TargetFrameworks>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
 
         <!-- 버전 정보 -->
-        <VersionPrefix>1.0.0</VersionPrefix>
+        <VersionPrefix>1.0.1</VersionPrefix>
         <VersionSuffix></VersionSuffix>
 
         <!-- NuGet 메타데이터 -->
         <Title>Azunt.ApplicantTypeManagement</Title>
-        <Description>Azunt.ApplicantTypeManagement is a reusable .NET module for managing applicantType codes and descriptions in multi-tenant applications. It supports EF Core, Dapper, and ADO.NET with SQL Server.</Description>
-        <PackageTags>Azunt, applicantType, codes, multi-tenant, EFCore, Dapper, ADO.NET, Blazor, SQLServer</PackageTags>
+        <Description>Creates and updates the ApplicantTypes table in SQL Server master and tenant databases and seeds empty tables with Vendor and Employee.</Description>
+        <PackageTags>Azunt ApplicantTypes multi-tenant SQLServer SqlClient schema initialization</PackageTags>
 
         <Authors>VisualAcademy</Authors>
         <Company>Hawaso</Company>
@@ -30,14 +30,26 @@
         <PackageLicenseFile>LICENSE</PackageLicenseFile>
     </PropertyGroup>
 
-    <ItemGroup>
-        <PackageReference Include="Azunt" Version="1.2.4" />
-        <PackageReference Include="Dapper" Version="2.1.100" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.1" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.1" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.1" />
-        <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.1" />
+    <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+        <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.8" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.3" />
+    </ItemGroup>
 
+    <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+        <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.8" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.0" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+    </ItemGroup>
+
+    <!-- .NET 11 provides configuration, dependency injection and logging abstractions. -->
+    <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+        <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    </ItemGroup>
+
+    <ItemGroup>
         <!-- 솔루션 루트의 파일을 NuGet에 포함 -->
         <None Include="..\..\..\README.md" Pack="true" PackagePath="" />
         <None Include="..\..\..\LICENSE" Pack="true" PackagePath="" />
